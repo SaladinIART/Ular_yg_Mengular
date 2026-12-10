@@ -37,7 +37,7 @@ Nothing is pushed to GitHub without the owner's yes.
 D:\Tools\venvs\ular\Scripts\python.exe -m pip install -r requirements-dev.txt
 D:\Tools\venvs\ular\Scripts\python.exe archive\Ular_yang_Mengular.v1.3.py   # until CP-5
 D:\Tools\venvs\ular\Scripts\python.exe -m ular                       # play (CP-5)
-D:\Tools\venvs\ular\Scripts\python.exe -m pytest                     # 128 tests (logic + scores)
+D:\Tools\venvs\ular\Scripts\python.exe -m pytest                     # 132 tests (logic, scores, smoke)
 ```
 
 ## Checkpoints
@@ -108,7 +108,7 @@ D:\Tools\venvs\ular\Scripts\python.exe -m pytest                     # 128 tests
   - v2.0 PR opened only after owner's yes
 - Recommended model: sonnet-5-5 low
 - Token estimate: ~40k
-- Status: todo
+- Status: in-progress (smoke test, README, CHANGELOG done; owner playtest + PR yes pending)
 - Model used: —
 
 ### CP-7: Level files
