@@ -36,8 +36,8 @@ Nothing is pushed to GitHub without the owner's yes.
 ```powershell
 D:\Tools\venvs\ular\Scripts\python.exe -m pip install -r requirements-dev.txt
 D:\Tools\venvs\ular\Scripts\python.exe archive\Ular_yang_Mengular.v1.3.py   # until CP-5
-D:\Tools\venvs\ular\Scripts\python.exe -m ular                       # from CP-5
-D:\Tools\venvs\ular\Scripts\python.exe -m pytest                     # 119 tests (CP-4)
+D:\Tools\venvs\ular\Scripts\python.exe -m ular                       # play (CP-5)
+D:\Tools\venvs\ular\Scripts\python.exe -m pytest                     # 128 tests (logic + scores)
 ```
 
 ## Checkpoints
@@ -96,8 +96,8 @@ D:\Tools\venvs\ular\Scripts\python.exe -m pytest                     # 119 tests
   - Each power-up has its own colour and letter; title reads v2.0
 - Recommended model: sonnet-5-5 medium
 - Token estimate: ~80k
-- Status: todo
-- Model used: —
+- Status: done
+- Model used: opus-5-5 (low effort)
 
 ### CP-6: Release v2.0
 - Goal: Get v2.0 ready to ship.
