@@ -75,8 +75,8 @@ D:\Tools\venvs\ular\Scripts\python.exe -m pytest                     # from CP-4
   - New power-up rules (bugs 1, 5)
 - Recommended model: opus-5-5 medium
 - Token estimate: ~80k
-- Status: todo
-- Model used: —
+- Status: done
+- Model used: opus-5-5 (low effort)
 
 ### CP-4: Logic tests
 - Goal: Prove the logic and fixes.
