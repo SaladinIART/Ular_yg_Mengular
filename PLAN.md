@@ -37,7 +37,7 @@ Nothing is pushed to GitHub without the owner's yes.
 D:\Tools\venvs\ular\Scripts\python.exe -m pip install -r requirements-dev.txt
 D:\Tools\venvs\ular\Scripts\python.exe archive\Ular_yang_Mengular.v1.3.py   # until CP-5
 D:\Tools\venvs\ular\Scripts\python.exe -m ular                       # from CP-5
-D:\Tools\venvs\ular\Scripts\python.exe -m pytest                     # from CP-4
+D:\Tools\venvs\ular\Scripts\python.exe -m pytest                     # 119 tests (CP-4)
 ```
 
 ## Checkpoints
@@ -85,8 +85,8 @@ D:\Tools\venvs\ular\Scripts\python.exe -m pytest                     # from CP-4
   - All tests pass
 - Recommended model: sonnet-5-5 medium
 - Token estimate: ~50k
-- Status: todo
-- Model used: —
+- Status: done
+- Model used: opus-5-5 (low effort)
 
 ### CP-5: Drawing, app and scores
 - Goal: Make the new package playable.
