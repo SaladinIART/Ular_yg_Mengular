@@ -35,7 +35,7 @@ Nothing is pushed to GitHub without the owner's yes.
 
 ```powershell
 D:\Tools\venvs\ular\Scripts\python.exe -m pip install -r requirements-dev.txt
-D:\Tools\venvs\ular\Scripts\python.exe Ular_yang_Mengular.v1.3.py   # until CP-5
+D:\Tools\venvs\ular\Scripts\python.exe archive\Ular_yang_Mengular.v1.3.py   # until CP-5
 D:\Tools\venvs\ular\Scripts\python.exe -m ular                       # from CP-5
 D:\Tools\venvs\ular\Scripts\python.exe -m pytest                     # from CP-4
 ```
@@ -63,8 +63,8 @@ D:\Tools\venvs\ular\Scripts\python.exe -m pytest                     # from CP-4
   - `high_scores.json` / `high_scores.txt` removed from git (already in `.gitignore`)
 - Recommended model: haiku-5-5
 - Token estimate: ~20k
-- Status: todo
-- Model used: —
+- Status: done
+- Model used: opus-5-5 (low effort)
 
 ### CP-3: Pure game logic
 - Goal: Rebuild the rules as plain Python with every bug above fixed.
