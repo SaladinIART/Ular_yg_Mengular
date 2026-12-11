@@ -108,8 +108,8 @@ D:\Tools\venvs\ular\Scripts\python.exe -m pytest                     # 132 tests
   - v2.0 PR opened only after owner's yes
 - Recommended model: sonnet-5-5 low
 - Token estimate: ~40k
-- Status: in-progress (smoke test, README, CHANGELOG done; owner playtest + PR yes pending)
-- Model used: —
+- Status: done (PR opened 2026-12-12; tag v2.0 after owner merges)
+- Model used: opus-5-5 (low effort)
 
 ### CP-7: Level files
 - Goal: Load campaign maps from text files.
