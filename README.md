@@ -1,73 +1,98 @@
-"Ular yang Mengular" (Indonesian for "The Snake that Snakes") is an enhanced Python snake game developed as a platform for testing AI model capabilities and troubleshooting approaches, while delivering an engaging gaming experience with modern features.
+# Ular yang Mengular
 
-✨ Features & Gameplay
+*Ular yang mengular* is Malay for "the snake that snakes": a snake that winds its way
+along. It's a Python snake game that keeps evolving, and a testbed for building software
+step by step with help from different AI models.
 
-🎮 Core Gameplay
+**Current version: 2.0** (see [CHANGELOG.md](CHANGELOG.md)).
 
-Classic Snake Action: Grow your snake by eating food while avoiding walls and self-collisions
-Multiple Difficulty Levels: Choose from Easy, Medium, or Hard, each with different snake speeds
-Beautiful UI: Clean, modern interface with game grid, side panel, and menu system
+## Features
 
-🚀 Power-Up System
+- **Classic snake:** eat food to grow; avoid the walls, your own body and the obstacles.
+- **Three difficulty levels:** Easy, Medium and Hard set how fast the snake moves.
+- **Five power-ups**, each with its own colour and letter. Only one effect runs at a time;
+  picking up a new one ends the old one.
 
-Speed Boost: Temporarily increases snake movement speed
-Double Points: Doubles score value for limited time
-Shield: Protects against a single collision with walls or yourself
-🏆 Game Modes & Progression
-High Score System: Local leaderboard stores top 5 scores with timestamps
-Session Tracking: Monitors your best performance in current gaming session
-Dynamic Difficulty: Gameplay scales for additional challenge as you improve
-🎛️ User Experience
-Intuitive Controls: Arrow keys for movement, Space to pause
-Full Menu System: Start game, view high scores, adjust difficulty, or quit
-Game State Management: Clean transitions between menu, gameplay, pause, and game over screens
+  | Tile | Power-up | Effect |
+  |---|---|---|
+  | **S** yellow | Speed Boost | Snake moves 1.5× faster for 5 s |
+  | **D** magenta | Double Points | 2 points per food for 5 s |
+  | **H** cyan | Shield | Saves you from one hit (wall, obstacle or your own body) within 10 s. Through a wall, you come out the other side |
+  | **M** blue | Slow Motion | Snake moves at half speed for 5 s |
+  | **−** orange | Shrink Snake | Instantly removes 3 tail segments |
 
-🛠️ Installation & Running
+- **Random obstacles** that never spawn right in front of the snake.
+- **High scores:** top 5 with date and difficulty, saved in your home folder.
 
-# Clone the repository
-git clone https://github.com/yourusername/Ular_yg_Mengular.git
+## Install and run
 
+Needs Python 3.10 or newer.
+
+```bash
+git clone https://github.com/SaladinIART/Ular_yg_Mengular.git
 cd Ular_yg_Mengular
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python -m ular
+```
 
-# Install required dependencies
+The game uses [pygame-ce](https://pyga.me/), the community edition of pygame. Don't
+install classic `pygame` in the same environment: both use `import pygame`.
 
-pip install pygame
+## Controls
 
-# Run the game
+| Key | Action |
+|---|---|
+| Arrow keys or WASD | Move (in the menu: choose, and Left/Right changes difficulty) |
+| Enter or Space | Select in menus, play again after game over |
+| Space, P or Esc | Pause |
+| C or Space | Continue from pause |
+| Q or Esc (paused) | Quit to menu (that game's score isn't saved) |
 
-python Ular_yang_Mengular.v1.3.py
+## High scores
 
-🧠 Project Purpose & AI Troubleshooting
-This project serves as a testing ground for:
+Scores are saved in `~/.ular_yg_mengular/high_scores.json` (set `ULAR_HOME` to use
+another folder). The first time v2.0 runs, it imports scores from v1.x
+`high_scores.json` / `high_scores.txt` files in the folder you launch it from.
 
-Prompt Engineering: Exploring effective ways to communicate with AI models
-Troubleshooting Approaches: Testing different models' problem-solving capabilities
-Implementation Assistance: Evaluating how different models assist with code implementation
-Error Resolution: Comparing error diagnosis and correction across AI platforms
-Different versions of the game showcase the evolution of the codebase as it was developed with assistance from various AI models.
+## Tests
 
-📂 Project Structure
-Ular_yg_Mengular/
-├── Ular_yang_Mengular.v1.0.py   # Initial version
-├── Ular_yang_Mengular.v1.1.py   # Added high scores
-├── Ular_yang_Mengular.v1.2.py   # Improved UI
-├── Ular_yang_Mengular.v1.3.py   # Added game states
-├── Ular_yang_Mengular.v2.0.py   # Current version with power-ups
-├── Troubleshoot_*.py            # Various troubleshooting modules
-├── high_scores.json             # High score storage
-├── LICENSE                      # MIT License
-└── README.md                    # This file
-🔮 Upcoming Features
-Online Leaderboards: Compare scores globally
-Custom Snake Skins: Personalize your snake's appearance
-Level Editor: Create and share custom game levels
-AI Opponents: Compete against computer-controlled snakes
-Mobile Support: Touch controls for mobile play
-🤝 Contributing
-Contributions are welcome! This project is particularly valuable for:
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
 
-Testing different AI assistance approaches
-Comparing implementation solutions
-Evaluating troubleshooting methodologies
-📜 License
-This project is licensed under the MIT License - see the LICENSE file for details.
+The game rules have no pygame code, so most tests run without a window. One off-screen
+smoke test drives the real app through every screen.
+
+## Project layout
+
+```
+ular/
+  config.py    settings: board size, speeds, power-up timings
+  logic.py     game rules: snake, food, power-ups, collisions (no pygame)
+  render.py    drawing
+  app.py       screens, input and timing
+  scores.py    high-score file
+  __main__.py  entry point: python -m ular
+tests/         pytest suite
+archive/       v1.0 to v1.3 and the troubleshooting scripts, kept as history
+PLAN.md        the v2.x development plan
+```
+
+## How it was built
+
+Versions 1.0 to 1.3 were built step by step with help from several AI models, and the
+troubleshooting scripts isolate single parts of the game so each error could be studied
+on its own. They're kept unchanged in [archive/](archive/README.md). Version 2.0
+rebuilt the game as a package with tests and fixed the v1.3 bugs.
+
+## Coming next
+
+- **v2.1:** Campaign mode with hand-made levels, plus Endless mode
+- **v2.2:** an AI rival snake that hunts food using A* pathfinding
+
+## License
+
+MIT. See [LICENSE](LICENSE).

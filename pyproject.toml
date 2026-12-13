@@ -1,0 +1,12 @@
+[project]
+name = "ular-yg-mengular"
+version = "2.0.0"
+description = "A snake game that evolves from time to time"
+requires-python = ">=3.10"
+dependencies = ["pygame-ce>=2.5"]
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
